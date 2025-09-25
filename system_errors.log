@@ -1,0 +1,296 @@
+2025-09-23 15:10:38,485 - __main__ - ERROR - ❌ Error in predict for user STU000003: 'UserProfile' object has no attribute 'conversation_stage'
+2025-09-23 15:10:38,485 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 705, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 543, in generate_response
+    stage = user_profile.conversation_stage
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'UserProfile' object has no attribute 'conversation_stage'
+
+2025-09-23 15:23:14,053 - ko - ERROR - Error during Ollama response generation: 'ProgressiveConversationMemory' object has no attribute 'get_user_conversation_history'. Using rule-based fallback.
+2025-09-23 15:23:14,053 - __main__ - ERROR - ❌ Error in predict for user STU000003: 'ProgressiveResponseGenerator' object has no attribute '_get_rule_based_response'
+2025-09-23 15:23:14,058 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 554, in generate_response
+    history = conversation_memory.get_user_conversation_history(user_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ProgressiveConversationMemory' object has no attribute 'get_user_conversation_history'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 705, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 598, in generate_response
+    response_text = self._get_rule_based_response(stage, intent)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ProgressiveResponseGenerator' object has no attribute '_get_rule_based_response'
+
+2025-09-23 15:30:48,286 - ko - ERROR - Error during Ollama response generation: OllamaMentalHealthClient.generate_mental_health_response() got an unexpected keyword argument 'custom_prompt'. Using rule-based fallback.
+2025-09-23 15:30:48,286 - __main__ - ERROR - ❌ Error in predict for user STU000003: 'ProgressiveResponseGenerator' object has no attribute '_determine_next_stage'
+2025-09-23 15:30:48,296 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 705, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 607, in generate_response
+    new_stage = self._determine_next_stage(nlu_understanding, {'response': response_text}, user_profile)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ProgressiveResponseGenerator' object has no attribute '_determine_next_stage'
+
+2025-09-23 17:14:42,589 - __main__ - ERROR - ❌ Error in predict for user STU000003: 'ProgressiveResponseGenerator' object has no attribute '_determine_next_stage'
+2025-09-23 17:14:42,591 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 733, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 607, in generate_response
+    new_stage = self._determine_next_stage(nlu_understanding, {'response': response_text}, user_profile)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ProgressiveResponseGenerator' object has no attribute '_determine_next_stage'
+
+2025-09-23 18:15:35,946 - __main__ - ERROR - ❌ Error in predict for user STU000003: cannot access local variable 'referral_info' where it is not associated with a value
+2025-09-23 18:15:35,949 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 733, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 608, in generate_response
+    if referral_info:
+       ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'referral_info' where it is not associated with a value
+
+2025-09-24 00:12:31,963 - __main__ - ERROR - Error in predict for user STU000003: 'ProgressiveResponseGenerator' object has no attribute 'lock'
+2025-09-24 00:12:31,971 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 735, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 538, in generate_response
+    with self.lock:
+         ^^^^^^^^^
+AttributeError: 'ProgressiveResponseGenerator' object has no attribute 'lock'
+
+2025-09-24 00:19:58,796 - __main__ - ERROR - ❌ Critical error initializing AI components: name 'responsegenerator' is not defined
+2025-09-24 00:19:58,796 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 193, in initialize_ai_components
+    response_generator.lock = threading.RLock()
+    ^^^^^^^^^^^^^^^^^
+NameError: name 'responsegenerator' is not defined
+
+2025-09-24 00:31:33,175 - __main__ - ERROR - Error in predict for user STU000004: 'ProgressiveResponseGenerator' object has no attribute 'get_user_state'
+2025-09-24 00:31:33,175 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 738, in predict
+    response_data = response_generator.generate_response(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\ko.py", line 550, in generate_response
+    user_state = self.get_user_state(user_id)
+                 ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ProgressiveResponseGenerator' object has no attribute 'get_user_state'
+
+2025-09-24 01:18:36,131 - __main__ - ERROR - ❌ Error in predict for user STU000005: unhashable type: 'list'
+2025-09-24 01:18:36,137 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\chatbot.py", line 707, in predict
+    nlu_understanding = nlu_processor.understand_user_intent(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\nlu_processor.py", line 181, in understand_user_intent
+    return self._compile_final_analysis(ollama_result, cleaned_message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\gtrip\OneDrive\Desktop\deep chutya\nlu_processor.py", line 309, in _compile_final_analysis
+    'all_scores': {analysis_data.get('primary_intent', 'general_support'): analysis_data.get('confidence', 0.5)},
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+
+2025-09-24 15:03:33,263 - ollama_integration - ERROR - ❌ Failed to decode JSON from unified Ollama response: Expecting ',' delimiter: line 11 column 4 (char 251)
+2025-09-24 15:03:54,849 - __main__ - ERROR - ❌ Critical error in /predict for user STU000006: 'NoneType' object has no attribute 'get'
+2025-09-24 15:03:54,853 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 750, in predict
+    if response_data.get('provides_concrete_help') and nlu_understanding.get('severity_score', 0) > 0.3:
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+2025-09-24 15:06:11,685 - __main__ - ERROR - ❌ Critical error in /predict for user STU000006: 'confidence'
+2025-09-24 15:06:11,688 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 783, in predict
+    conversation_memory.add_conversation_turn(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        user_id_str, user_message, response_data['response'], nlu_understanding, response_data
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\conversation_memory.py", line 589, in add_conversation_turn
+    confidence=nlu_data['confidence'],
+               ~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'confidence'
+
+2025-09-24 15:59:09,153 - ollama_integration - ERROR - ❌ Failed to decode JSON from unified Ollama response: Expecting ',' delimiter: line 11 column 4 (char 274)
+2025-09-24 15:59:30,859 - __main__ - ERROR - ❌ Critical error in /predict for user STU000009: 'NoneType' object is not a mapping
+2025-09-24 15:59:30,864 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 747, in predict
+    enhanced_response = {
+                        ^
+    ...<11 lines>...
+    }
+    ^
+TypeError: 'NoneType' object is not a mapping
+
+2025-09-24 16:12:51,095 - __main__ - ERROR - ❌ Critical error in /predict for user STU000009: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:12:51,100 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:32,813 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:32,814 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:42,994 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:42,995 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:43,398 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:43,400 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:43,725 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:43,725 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:44,995 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:44,997 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:45,161 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:45,162 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:45,346 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:45,346 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:45,544 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:45,544 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:45,729 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:45,730 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:45,906 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:45,906 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:46,094 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:46,094 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:46,267 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:46,268 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:46,425 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:46,426 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:46,599 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:46,600 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:46,785 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:46,786 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:46,967 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:46,967 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:13:47,157 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:13:47,158 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:14:36,030 - __main__ - ERROR - ❌ Critical error in /predict for user STU000010: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+2025-09-24 16:14:36,032 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 710, in predict
+    unified_result = ollama_llama3.generate_unified_analysis_and_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OllamaMentalHealthClient' object has no attribute 'generate_unified_analysis_and_response'
+
+2025-09-24 16:20:56,789 - __main__ - ERROR - ❌ Error in predict for user STU000010: argument of type 'NoneType' is not iterable
+2025-09-24 16:20:56,794 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 744, in predict
+    if 'response' in response_data and response_data['response']:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable
+
+2025-09-24 16:22:44,200 - __main__ - ERROR - ❌ Error in predict for user STU000010: argument of type 'NoneType' is not iterable
+2025-09-24 16:22:44,201 - __main__ - ERROR - Traceback (most recent call last):
+  File "c:\Users\User\Desktop\TRAUMAAA\sih3\chatbot.py", line 744, in predict
+    if 'response' in response_data and response_data['response']:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable
+
+2025-09-25 00:42:14,444 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:42:18,524 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510E987100>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:42:28,336 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:42:32,437 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510EA409D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:42:41,198 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:42:45,283 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510E82E7B0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:43:00,046 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:43:04,151 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510EA51480>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:43:12,857 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:43:16,945 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510EA50D10>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:43:27,175 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:43:31,261 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510EA50160>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:43:53,781 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:43:57,887 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510E7B49E0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-09-25 00:44:26,753 - nlu_processor - ERROR - ❌ Ollama NLU analysis failed: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2025-09-25 00:44:30,833 - ollama_integration - ERROR - ❌ Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002510EA507C0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))

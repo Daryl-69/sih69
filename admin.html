@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>βaspirin - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__brand">
+                <h2>βaspirin - Admin Panel</h2>
+            </div>
+            <div class="nav__actions">
+                <button class="btn btn--secondary" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section id="adminScreen" class="screen active">
+            <div class="container">
+                <div class="admin-header" style="text-align: center; margin-bottom: 32px;">
+                    <h1>Admin Dashboard</h1>
+                    <p>Institutional analytics and monitoring</p>
+                </div>
+
+                <!-- STATS CARDS -->
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Total Daily Users</h3>
+                        <div class="stat-number">1,247</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Currently Active Users</h3>
+                        <div class="stat-number">856</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Open Reports</h3>
+                        <div class="stat-number">5</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Managed Doctors</h3>
+                        <div class="stat-number">12</div>
+                    </div>
+                </div>
+
+                <!-- FILTERS FOR CHARTS -->
+                <div class="admin-filters card">
+                    <div class="form-group">
+                        <label for="filterYear" class="form-label">Student Year</label>
+                        <select id="filterYear" class="form-control">
+                            <option value="all">All Years</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterDept" class="form-label">Department</label>
+                        <select id="filterDept" class="form-control">
+                            <option value="all">All Departments</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="ee">Electrical Engineering</option>
+                            <option value="me">Mechanical Engineering</option>
+                            <option value="ce">Civil Engineering</option>
+                        </select>
+                    </div>
+                    <button class="btn btn--primary" id="applyFiltersBtn">Apply Filters</button>
+                </div>
+
+
+                <!-- CHARTS -->
+                <div class="admin-charts">
+                    <div class="chart-section">
+                        <h3 id="usageChartTitle">Usage Analytics (All Students)</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-section">
+                        <h3 id="riskChartTitle">Risk Level Distribution (All Students)</h3>
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Management Panels Grid -->
+                <div class="admin-management-panels">
+                    <!-- REPORTS HUB -->
+                    <div class="reports-hub card">
+                        <div class="card__header">
+                            <h3>Reports Hub</h3>
+                        </div>
+                        <div class="card__body">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Report ID</th>
+                                        <th>Type</th>
+                                        <th>Subject</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportsTableBody">
+                                    <!-- JS will populate this -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                    <!-- DOCTOR MANAGEMENT -->
+                    <div class="doctor-management card">
+                        <div class="card__header">
+                            <h3>Doctor Management</h3>
+                            <button class="btn btn--primary btn--sm" id="addDoctorBtn">Add New Doctor</button>
+                        </div>
+                        <div class="card__body">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor ID</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Email</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="doctorsTableBody">
+                                    <!-- JS will populate this -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    
+    <!-- ADD/EDIT DOCTOR MODAL -->
+    <div id="doctorModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Doctor</h3>
+                <button id="closeModalBtn" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="doctorForm">
+                    <div class="form-group">
+                        <label for="doctorName" class="form-label">Doctor Name</label>
+                        <input type="text" id="doctorName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctorDept" class="form-label">Department</label>
+                        <select id="doctorDept" class="form-control" required>
+                            <option value="">Select Department</option>
+                            <option value="General">General</option>
+                            <option value="Psychiatry">Psychiatry</option>
+                            <option value="Psychology">Psychology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctorEmail" class="form-label">Email Address</label>
+                        <input type="email" id="doctorEmail" class="form-control" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn--primary btn--full-width">Save Doctor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+
